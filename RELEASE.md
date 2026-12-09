@@ -38,6 +38,29 @@ anything is built, when it has none for the tag.
 
 ---
 
+## v0.4.6
+
+**Date:** unreleased
+**Previous release:** v0.4.5
+
+The upstreams, base images and published images are those of v0.4.5.
+`own/go-ieee20305` builds against go-ieee20305 v0.18.0.
+
+### Changed
+
+- `own/go-ieee20305`, the adapter of OT Fabric's own stack, builds against
+  go-ieee20305 v0.18.0 (was v0.16.0) and go-ieee20305/tlsccm v0.7.0 (was
+  v0.6.0), and takes up the changes of go-ieee20305 v0.17.0 and v0.18.0
+  and tlsccm v0.7.0 (their RELEASE.md). The adapter's code, commands and
+  documents are unchanged; its tests pass with -race. Its server runs no
+  aggregator and its client sets no `Metrics`, `Logger` or `RetryPolicy`,
+  so the breaking changes of those releases do not apply to it, except
+  that the server's `Close` may take up to one second more when work is
+  queued (go-ieee20305 v0.17.0). The `ieee20305-interop-otfabric` image is
+  not part of this release (`own/go-ieee20305/README.md`); the Own stack
+  workflow builds it from the latest go-ieee20305 release.
+
+---
 ## v0.4.5
 
 **Date:** 2026-12-09
