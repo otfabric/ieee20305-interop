@@ -81,6 +81,9 @@ func runServer(args []string) error {
 	}
 	readyFile := fs.get("ready-file", defaultReady)
 	controlSocket := fs.get("control-socket", defaultControlSocket)
+	// A readiness file an earlier start left (killed before it could remove
+	// it) would report this start ready before it is.
+	_ = os.Remove(readyFile)
 
 	adminPort, err := freePort()
 	if err != nil {

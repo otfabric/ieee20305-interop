@@ -36,8 +36,8 @@ reports the rest as `SKIP_UNSUPPORTED`.
   "upstream": {
     "name": "GridAPPS-D IEEE 2030.5 server and client",
     "repository": "https://github.com/GRIDAPPSD/ieee-2030_5-server-go",
-    "version": "v0.19.0",
-    "revision": "a710b7a930e01a62401c7bd4d542f0b0ca9fb54d",
+    "version": "v0.20.0",
+    "revision": "1007d8df264d4d62e310ee4f7af0003298f79843",
     "license": "LicenseRef-Battelle-BSD",
     "language": "Go",
     "independentEngine": true,

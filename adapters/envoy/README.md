@@ -2,7 +2,7 @@
 
 Wraps [Envoy](https://github.com/bsgip/envoy), the IEEE 2030.5 / CSIP-AUS
 server of the Battery Storage and Grid Integration Program (Australian
-National University), pinned to v2.5.0 (`9d00340b…`) under MIT. See
+National University), pinned to v2.6.0 (`d0197b3c…`) under MIT. See
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The pins are in the
 [Dockerfile](Dockerfile) and [versions.yaml](../../versions.yaml).
 

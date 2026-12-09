@@ -7,7 +7,7 @@ software, each under its own licence.
 ## py20305
 
 - Upstream: https://github.com/DERSecurity/py20305 (DER Security Corp)
-- Version: v0.16.2, commit 9b6e75c7f9f03a110c73c574f6072bf0320a0f3a
+- Version: v1.2.0, commit 9ccc8f5049ecf534ccb356b83c91146bd5d96765
 - Licence: Apache-2.0, with a NOTICE file:
   `/licenses/github.com/DERSecurity/py20305/`
 - Installed from that source, unmodified, in `/opt/venv`. The package

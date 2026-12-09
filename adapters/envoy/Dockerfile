@@ -12,13 +12,13 @@
 # Docker Hub serves exactly the same image.
 ARG BASE_REGISTRY=docker.io/library
 # python:3.13-slim-trixie, multi-arch index (linux/amd64 and linux/arm64).
-ARG PYTHON_DIGEST=sha256:09a17cad02668ae61ece136b4fd36ac3849e14f670ebedb637ea3e15580525bc
+ARG PYTHON_DIGEST=sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
 FROM ${BASE_REGISTRY}/python:3.13-slim-trixie@${PYTHON_DIGEST} AS build
 
 # The upstream release and its commit.
-ARG UPSTREAM_VERSION=v2.5.0
-ARG UPSTREAM_SHA=9d00340b5592f1fdf09dc74bd743fc251da0bfb5
+ARG UPSTREAM_VERSION=v2.6.0
+ARG UPSTREAM_SHA=d0197b3cd289151a9a88f0b807cc699e869c212d
 
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_ROOT_USER_ACTION=ignore
 RUN apt-get update \
@@ -64,8 +64,8 @@ RUN set -eu; \
 FROM ${BASE_REGISTRY}/python:3.13-slim-trixie@${PYTHON_DIGEST} AS runtime
 
 ARG ADAPTER_VERSION=dev
-ARG UPSTREAM_VERSION=v2.5.0
-ARG UPSTREAM_SHA=9d00340b5592f1fdf09dc74bd743fc251da0bfb5
+ARG UPSTREAM_VERSION=v2.6.0
+ARG UPSTREAM_SHA=d0197b3cd289151a9a88f0b807cc699e869c212d
 # Debian trixie packages: the TLS proxy and the database Envoy needs.
 ARG HAPROXY_VERSION=3.0.11-1+deb13u5
 ARG POSTGRESQL_VERSION=17.12-0+deb13u1

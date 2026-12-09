@@ -137,6 +137,10 @@ mutual TLS, for the edition `--version`. Before it is ready, the server:
 It then creates the readiness file and writes the `ready` event. On SIGTERM
 it stops within 10 seconds, writes `stopped` and exits 0.
 
+A server started again in the same container (`docker start`, a restart
+policy) starts as the first time: from its fixture, with nothing an earlier
+start left, and with no readiness file until it is ready again.
+
 A fixture the adapter cannot seed (a control function, a default control,
 curves, tariffs or messages the upstream cannot represent) is exit 5, not a
 silent subset. The capabilities name the baked fixtures a server is seeded

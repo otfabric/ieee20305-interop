@@ -21,6 +21,7 @@ import hashlib
 import json
 import os
 import secrets
+import shutil
 import signal
 import socket
 import subprocess
@@ -58,7 +59,7 @@ DEFAULT_READY = "/run/ieee20305-interop/ready"
 ADAPTER_VERSION = os.environ.get("IEEE20305_INTEROP_ADAPTER_VERSION", "dev")
 UPSTREAM_VERSION = os.environ.get("IEEE20305_INTEROP_UPSTREAM_VERSION", "unknown")
 UPSTREAM_REVISION = os.environ.get("IEEE20305_INTEROP_UPSTREAM_REVISION", "unknown")
-UPSTREAM_SHA = UPSTREAM_REVISION if len(UPSTREAM_REVISION) == 40 else "9d00340b5592f1fdf09dc74bd743fc251da0bfb5"
+UPSTREAM_SHA = UPSTREAM_REVISION if len(UPSTREAM_REVISION) == 40 else "d0197b3cd289151a9a88f0b807cc699e869c212d"
 
 VENV = Path("/opt/venv/bin")
 ALEMBIC_DIR = Path("/opt/envoy")
@@ -226,24 +227,24 @@ def capabilities() -> dict[str, Any]:
         "device that was not provisioned can register itself, with a PIN Envoy chooses. The adapter's site group "
         "is Envoy's default group, so a self-registered device sees the fixture's programs and tariffs too.",
         "device-registered: Envoy logs a registration before it inserts the site, and also when it refuses one "
-        f"({src}/server/manager/end_device.py#L219), so the adapter lists the sites through the admin API every "
+        f"({src}/server/manager/end_device.py#L224), so the adapter lists the sites through the admin API every "
         "0.5 s and reports each one it did not provision.",
         "Programs, defaults and controls are issued through Envoy's admin API: a program is a site control group, "
         "its defaultControl the group's SiteControlGroupDefault, a control a site control for the adapter's site "
-        f"group. Envoy describes a control by its start time ({src}/server/mapper/csip_aus/doe.py#L139).",
+        f"group. Envoy describes a control by its start time ({src}/server/mapper/csip_aus/doe.py#L135).",
         "Fixtures: DERControlBase opModConnect, opModEnergize, opModFixedW and the CSIP-AUS limits opModImpLimW, "
         "opModExpLimW, opModGenLimW and opModLoadLimW, which Envoy serves as W / 10^0, with a larger multiplier "
         f"only when the value overflows an int16 ({src}/server/mapper/csip_aus/doe.py#L40); a limit it would "
         "not serve exactly is exit 5. Envoy cannot issue opModMaxLimW or curve modes and serves no DERCurves: "
         "the csip fixture is exit 5.",
         "Default controls hold the CSIP-AUS limits only and carry no description "
-        f"({src}/server/mapper/csip_aus/doe.py#L203): a fixture default with another element is exit 5.",
+        f"({src}/server/mapper/csip_aus/doe.py#L193): a fixture default with another element is exit 5.",
         "Pricing is seeded: a tariff (name = description, dnsp_code = rateCode, currency, "
         "multiplier, primacy), per rate component a tariff component (roleFlags, description, flowDirection), per "
         "time tariff interval a generated rate for the adapter's site group, whose price is the first "
         "ConsumptionTariffInterval. Envoy serves no TimeTariffInterval description; it serves the "
         "RateComponentLink that CSIP-AUS 1.3 (csipaus-core-v1.3.xsd) requires in a TimeTariffInterval "
-        f"({src}/server/mapper/sep2/pricing.py#L373), which py20305 does not model: py20305 "
+        f"({src}/server/mapper/sep2/pricing.py#L383), which py20305 does not model: py20305 "
         "refuses the TimeTariffIntervalList, so poll-pricing is a known issue of py20305 and the pricing feature "
         "is not declared. Envoy's CurrencyCode knows 0, 36, 124, 840 and 978 only. Messaging "
         "is not served: a fixture with messages is exit 5.",
@@ -251,8 +252,8 @@ def capabilities() -> dict[str, Any]:
         f"aggregator and refuses the NULL aggregator of device certificates with 403 ({src}/server/api/sep2/"
         f"subscription.py#L139, {src}/server/request_scope.py#L171), the EndDevice has no SubscriptionListLink, "
         "and the notificationURI host must be one of an aggregator's domains "
-        f"({src}/server/mapper/sep2/pub_sub.py#L566), which the admin API cannot create. ENABLE_NOTIFICATIONS "
-        f"stays false (in v2.5.0 notifications run in-process, without a broker: {src}/server/main.py#L45).",
+        f"({src}/server/mapper/sep2/pub_sub.py#L571), which the admin API cannot create. ENABLE_NOTIFICATIONS "
+        f"stays false (in v2.6.0 notifications run in-process, without a broker: {src}/server/main.py#L47).",
         "No call operations: the adapter has no control socket (call is exit 5).",
         "Device-posted resources: Responses to the replyTo of each control, LogEvents, and the DER's "
         "DERCapability, DERSettings, DERStatus and DERAvailability. Envoy requires the CSIP-AUS element "
@@ -725,6 +726,11 @@ def run_server(args: list[str]) -> int:
     check_fixture(fixture)
     devices = load_devices(tls_dir / "devices")
 
+    # A server starts from its fixture alone: what an earlier start in the same container left (its database, whose
+    # initdb would refuse the directory) is removed first, and so is a readiness file a killed start could not remove,
+    # which would report this start ready before it is.
+    shutil.rmtree(WORK, ignore_errors=True)
+    ready_file.unlink(missing_ok=True)
     WORK.mkdir(parents=True, exist_ok=True)
     pem = WORK / "server.pem"
     pem.write_bytes((tls_dir / "server.crt").read_bytes() + b"\n" + (tls_dir / "server.key").read_bytes())

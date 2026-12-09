@@ -185,7 +185,10 @@ for v in ${DECLARED}; do
         exited "${server_name}"
         if [[ "${code}" == 0 ]]; then ok "SIGTERM: exit 0"; else fail "SIGTERM: exit ${code}"; fi
         if events "${server_name}" | tail -1 | jq -e '.event == "stopped"' >/dev/null 2>&1; then ok "stopped event"; else fail "the last stdout line is not the stopped event"; fi
-        if events "${server_name}" | grep -v '^{' | grep -q .; then fail "server stdout has lines that are not JSON"; else ok "server stdout is JSON Lines only"; fi
+        if grep -q '^[^{]' <<<"$(events "${server_name}")"; then fail "server stdout has lines that are not JSON"; else ok "server stdout is JSON Lines only"; fi
+        if docker start "${server_name}" >/dev/null && wait_ready "${server_name}"; then ok "a stopped server starts again in its container"
+        else fail "a stopped server does not start again in its container"; fi
+        docker stop -t 15 "${server_name}" >/dev/null
     fi
     stop_container "${server_name}"
 done

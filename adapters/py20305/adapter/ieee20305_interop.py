@@ -238,7 +238,7 @@ def capabilities() -> dict[str, Any]:
         "(events/response.py post_der_response, subscription/manager.py subscribe).",
         "put-der sends the fixture's der, with its CSIP-AUS doeModesSupported and doeModesEnabled when it has "
         "them, as py20305's csipaus models (models/csipaus/csipaus_ext.py) in py20305's CSIP-AUS mode.",
-        "flow-reservation is unsupported (exit 5): py20305 v0.16.2 has no flow reservation client logic.",
+        "flow-reservation is unsupported (exit 5): py20305 v1.2.0 has no flow reservation client logic.",
         "Messages (MessagingProgram) are not read: no contract operation reads them.",
         "put-der writes the CSIP-AUS extensions in the namespace the server's DeviceCapability declares "
         "(https://csipaus.org/ns/v1.3 for Envoy; py20305 v0.16.2, DERSecurity/py20305#80). GridAPPS-D serves no "
@@ -249,8 +249,9 @@ def capabilities() -> dict[str, Any]:
         "seed them, Envoy serves none), so no baked fixture has them.",
     ]
     by_edition = {
-        "2018": ["--version 2018 sets py20305's server_2018_compat: DERStatus carries genConnectStatus, a "
-                 "DERControlResponse no modesResponded, and root elements no schema attributes."],
+        "2018": ["--version 2018 sets py20305's server profile to base 2018 (ServerProfile, which replaced "
+                 "server_2018_compat in py20305 1.0): DERStatus carries genConnectStatus, a DERControlResponse no "
+                 "modesResponded, and root elements no schema attributes."],
         "2023": ["Against GridAPPS-D, the only 2023 server of the self-tests: the baseline and csip fixtures; "
                  "no CSIP-AUS is exercised."],
     }
@@ -488,6 +489,7 @@ async def perform(op: str, options: Options, result: Result) -> None:
     from py20305.client.errors import Sep2Error, Sep2ProtocolError
     from py20305.client.retry import RetryPolicy
     from py20305.client.tls import TlsConfig, create_ssl_context
+    from py20305.server_profile import Edition, ServerProfile
 
     tls_dir, url = options.tls_dir, options.url
     tls = TlsConfig(client_cert=tls_dir / "client.crt", client_key=tls_dir / "client.key", ca_cert=tls_dir / "ca.crt")
@@ -511,7 +513,10 @@ async def perform(op: str, options: Options, result: Result) -> None:
         f"https://{url.netloc}",
         tls=tls,
         retry=RetryPolicy(max_transient=0, max_tls=0),
-        server_2018_compat=options.edition == "2018",
+        # The edition is fixed by --version, not detected. 2018 keeps the
+        # missing-Location fallback py20305's server_2018_compat implied.
+        profile=(ServerProfile(base=Edition.E2018, missing_location_fallback=True) if options.edition == "2018"
+                 else ServerProfile(base=Edition.E2023)),
         dcap_path=url.path or "/dcap",
         heartbeat_enabled=False,
         reconcile_enabled=False,
@@ -574,9 +579,6 @@ def own_end_device(client: Any) -> Any:
 async def connect(client: Any) -> Any:
     """CsipClient discovery; returns the device's own EndDevice state."""
     await client.connect()
-    # Discovery detects CSIP-AUS (discovery.py) but sets it on the state
-    # only, not on the HTTP client that serializes what is sent.
-    client.http.csip_aus_mode = client.state.csip_aus_mode
     edev = own_end_device(client)
     if edev is None:
         raise OperationError("server-error", "the server does not list this device's EndDevice")
@@ -790,7 +792,7 @@ async def op_respond(client: Any, options: Options, result: Result) -> None:
         subject=MRidtype(value=match.m_rid.value),
         created_date_time=TimeType(value=int(time.time())),
         # modesResponded is IEEE 2030.5-2023; py20305 omits it for 2018 servers too.
-        modes_responded=None if client.http.server_2018_compat else build_modes_responded(match.dercontrol_base),
+        modes_responded=None if client.http.profile.is_2018 else build_modes_responded(match.dercontrol_base),
     )
     result.request = {"method": "POST", "path": match.reply_to}
     location = await client.http.post(match.reply_to, response)
@@ -878,7 +880,7 @@ async def op_put_der(client: Any, options: Options, result: Result) -> None:
         ("DERStatus", edev.der_status_href, build_der_status(
             {"genConnectStatus": {"value": int(status["genConnectStatus"], 16)},
              "operationalModeStatus": {"value": status["operationalModeStatus"]}},
-            server_2018_compat=client.http.server_2018_compat, default_time=now)),
+            profile=client.http.profile, default_time=now)),
         ("DERAvailability", edev.der_availability_href, build_der_availability(
             {"availabilityDuration": avail["availabilityDuration"], "statWAvail": avail["statWAvail"]},
             default_time=now)),

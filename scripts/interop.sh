@@ -164,7 +164,7 @@ pairing() {
        || ! declares "${server}" "${CURRENT_VERSION}" '.server.supported == true'; then
         return
     fi
-    if ! fixtures_of "${server}" server | grep -qx "${fixture}" || ! fixtures_of "${client}" client | grep -qx "${fixture}"; then
+    if ! grep -qx "${fixture}" <<<"$(fixtures_of "${server}" server)" || ! grep -qx "${fixture}" <<<"$(fixtures_of "${client}" client)"; then
         [[ "${fixture}" == baseline ]] || record "$(test_id "${fixture}" fixture)" "${client}" "${server}" "" SKIP_UNSUPPORTED 0 \
             "the fixture ${fixture} is not declared by both: ${server} server $(fixtures_of "${server}" server | tr '\n' ' '), ${client} client $(fixtures_of "${client}" client | tr '\n' ' ')"
         return
@@ -184,7 +184,7 @@ pairing() {
 
     for op in "${OPERATIONS[@]}"; do
         id=$(test_id "${fixture}" "${op}")
-        if ! operations_of "${client}" "${CURRENT_VERSION}" | grep -qx "${op}"; then
+        if ! grep -qx "${op}" <<<"$(operations_of "${client}" "${CURRENT_VERSION}")"; then
             record "${id}" "${client}" "${server}" "${op}" SKIP_UNSUPPORTED 0 "${client} does not declare the client operation ${op}"; continue
         fi
         if ! role_has "${server}" server operations "${op}"; then
@@ -209,7 +209,7 @@ pairing() {
     done
 
     if [[ "${fixture}" == baseline ]]; then
-        if operations_of "${client}" "${CURRENT_VERSION}" | grep -qx register; then
+        if grep -qx register <<<"$(operations_of "${client}" "${CURRENT_VERSION}")"; then
             id="${CURRENT_VERSION}.register.unprovisioned"; t0=$(now_ms)
             doc=$(run_op "${client}" "${srv}" register unprovisioned "${fixture}"); code=$?
             keep "${id}-${client}-${server}" "${doc}"
@@ -232,7 +232,7 @@ pairing() {
         else record "${id}" "${client}" "${server}" discover FAIL $(( $(now_ms) - t0 )) "a device of another CA was not refused: exit ${code}: ${doc:0:300}"; fi
     fi
 
-    if events "${srv}" | grep -v '^{' | grep -q .; then
+    if grep -q '^[^{]' <<<"$(events "${srv}")"; then
         record "$(test_id "${fixture}" events.json-lines)" "${client}" "${server}" "" FAIL 0 "server stdout has lines that are not JSON"
     fi
     stop_container "${srv}"

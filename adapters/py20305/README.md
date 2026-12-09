@@ -1,8 +1,8 @@
 # py20305 adapter
 
 Wraps [py20305](https://github.com/DERSecurity/py20305) (DER Security,
-Project Satori), an async Python IEEE 2030.5 / CSIP client, pinned to v0.16.2
-(`9b6e75c7…`) under Apache-2.0. See
+Project Satori), an async Python IEEE 2030.5 / CSIP client, pinned to v1.2.0
+(`9ccc8f50…`) under Apache-2.0. See
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The pins are in the
 [Dockerfile](Dockerfile) and [versions.yaml](../../versions.yaml).
 
@@ -43,13 +43,16 @@ The adapter POSTs responses, log events and subscriptions with
 `SubscriptionManager.subscribe` log a refused request instead of raising it.
 `Sep2Client.post` returns only the `Location`, so the adapter reads the HTTP
 status from a `TrafficRecorder` it installs. py20305's discovery detects a
-CSIP-AUS server but does not tell its HTTP client, so the adapter sets
-`Sep2Client.csip_aus_mode` itself.
+CSIP-AUS server and, since py20305 1.0, tells its HTTP client, which then
+writes the CSIP-AUS elements.
 
 Before each operation the adapter runs a TLS handshake with py20305's own
 SSL context, so that a refused certificate is `connect-failed` (exit 3).
 py20305's retries are switched off, so that a failure shows at once.
-`--version 2018` sets py20305's `server_2018_compat`.
+`--version 2018` gives py20305 a `ServerProfile` of base 2018 (with the
+missing-Location fallback), `--version 2023` one of base 2023: py20305 1.0
+replaced `server_2018_compat` with the profile, and no longer has the
+attribute on its HTTP client.
 
 `IEEE20305_INTEROP_LOG_LEVEL=DEBUG` shows py20305's log, with every request,
 on stderr.

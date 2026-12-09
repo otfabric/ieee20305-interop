@@ -3,8 +3,8 @@ From: ieee20305-interop <noreply@otfabric.invalid>
 Date: Fri, 6 Nov 2026 12:00:00 +0100
 Subject: [PATCH] EndDevice: advertise the SubscriptionListLink
 
-sep2server v0.19.0 mounts GET and POST /edev/{id}/sub
-(pkg/sep2srv/assembly/assembly.go:933-934), but no production path sets
+sep2server v0.20.0 mounts GET and POST /edev/{id}/sub
+(pkg/sep2srv/assembly/assembly.go:1022-1023), but no production path sets
 EndDevice.SubscriptionListLink, so a client that follows links from /dcap,
 as IEEE 2030.5 clients do, cannot find where to post a Subscription.
 

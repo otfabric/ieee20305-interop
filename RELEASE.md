@@ -38,6 +38,75 @@ anything is built, when it has none for the tag.
 
 ---
 
+## v0.4.5
+
+**Date:** 2026-12-09
+**Previous release:** v0.4.4
+
+Three upstreams and both base images move to their latest releases
+(issue #14), and a stopped server starts again in its container (#24, by
+Matthew Reed). The container contract, the fixtures and the declared
+capabilities are unchanged. The cross-stack self-test gives the same result
+as v0.4.4: 108 passed, 0 failed, 7 known upstream bugs (all EPRI, whose pin
+does not move).
+
+### Changed
+
+- envoy: Envoy v2.6.0 (was v2.5.0), commit `d0197b3c`. Envoy now names its
+  media type `application/sep+xml; csipaus=v1.3` (was
+  `csipaus=1.3-beta_storage`) and takes envoy_schema 2.8.0; the CSIP-AUS
+  namespace stays `https://csipaus.org/ns/v1.3`. Its notes in the capability
+  document link to the source lines of v2.6.0.
+- gridappsd: the GridAPPS-D server v0.20.0 (was v0.19.0), commit
+  `1007d8df`; the client stays at v0.1.0. v0.20.0 refuses a request under a
+  path no route family names with 403 (was 404), serves each program's
+  ActiveDERControlList, gives its default FunctionSetAssignments and
+  DefaultDERControl an mRID, and makes `POST /upt` manager-only (its
+  CHANGELOG). The adapter's patch that advertises the SubscriptionListLink
+  still applies and is still needed: v0.20.0 mounts `/edev/{id}/sub` but
+  sets no link. The capability notes link to v0.20.0, and the note on
+  put-der is corrected: sep2server advertises a DERListLink on every
+  EndDevice (since v0.19.0), but a device the adapter provisions through the
+  admin API has an empty DERList, so put-der is still not served.
+- py20305: py20305 v1.2.0 (was v0.16.2), commit `9ccc8f50`. py20305 1.0
+  replaced the `server_2018_compat` flag with a `ServerProfile` and removed
+  the attribute from its HTTP client, so `respond` of the adapter, which
+  read it, failed (`AttributeError`); that is the failure of the upstream
+  candidate test since py20305 v1.0.1. The adapter now passes
+  `ServerProfile(base=2018, missing_location_fallback=True)` for
+  `--version 2018` and `ServerProfile(base=2023)` for 2023, what the flag
+  stood for, and reads the profile. py20305's discovery now gives its HTTP
+  client the CSIP-AUS mode it detects, so the adapter no longer sets it.
+  The hashed lock is unchanged: py20305's runtime dependencies are those of
+  v0.16.2.
+- Base images: `debian:trixie-slim` at `sha256:8aa5a7bf…` (was
+  `sha256:a72b4433…`) and `python:3.13-slim-trixie` at `sha256:168d3a5d…`
+  (was `sha256:09a17cad…`), in every Dockerfile that pins them and in
+  versions.yaml. The Debian package pins still resolve.
+
+### Fixed
+
+- envoy: a server stopped and started again in the same container
+  (`docker stop` and `docker start`, or a restart policy) looped on
+  PostgreSQL's `initdb`, which refuses the data directory the first start
+  left ("exists but is not empty"), and never became ready again. The
+  server now removes what an earlier start left before it seeds itself from
+  its fixture (#24, Matthew Reed).
+- envoy, gridappsd: a server killed before it could remove its readiness
+  file (`docker kill`, a crash) left it behind, so a restarted container
+  could pass the health check before it was ready. Each server now removes
+  the file when it starts.
+- docs/CONTAINER_CONTRACT.md says that a server started again in its
+  container starts as the first time, and `scripts/smoke.sh` checks that
+  every server adapter becomes ready again after SIGTERM and `docker start`
+  (#24).
+- scripts: the checks that piped a command into `grep -q` (fixtures and
+  operations an adapter declares, server stdout that is not JSON) read it
+  from a here-string instead. Under `pipefail`, `grep -q` could exit before
+  the writer finished, which then died of SIGPIPE and failed the check; the
+  current shellcheck reports it (SC2337), so `make lint` failed on main.
+
+---
 ## v0.4.4
 
 **Date:** 2026-12-05

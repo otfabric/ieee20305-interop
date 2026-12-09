@@ -8,7 +8,7 @@ software, each under its own licence.
 
 - Upstream: https://github.com/bsgip/envoy (Battery Storage and Grid
   Integration Program, Australian National University)
-- Version: v2.5.0, commit 9d00340b5592f1fdf09dc74bd743fc251da0bfb5
+- Version: v2.6.0, commit d0197b3cd289151a9a88f0b807cc699e869c212d
 - Licence: MIT: `/licenses/github.com/bsgip/envoy/LICENSE.txt`
 - Installed from that source, unmodified, in `/opt/venv`; its Alembic
   migrations in `/opt/envoy`.
