@@ -9,7 +9,7 @@
 # ADAPTERS (scripts/check-versions.sh checks both ways); it stands for the
 # per-implementation "published" flag.
 
-interop_version: "0.4.5"
+interop_version: "0.4.6"
 contract_version: "0.3"        # docs/CONTAINER_CONTRACT.md (draft until 1.0); documents carry schemaVersion "1.0"
 fixture_schema: "1.1"          # fixtures/schema/ieee20305-fixture.schema.json
 
