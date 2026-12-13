@@ -38,6 +38,25 @@ anything is built, when it has none for the tag.
 
 ---
 
+## v0.4.7
+
+**Date:** unreleased
+**Previous release:** v0.4.6
+
+The upstreams, base images and published images are those of v0.4.6.
+
+### Changed
+
+- otfabric/engineering policy 1.11 (was 1.9): `.otfabric/policy.yaml`,
+  AGENTS.md and the policy workflow, now the template of engineering
+  v1.11.2 (`otfabric-policy@v1.11.2`). Policy 1.10 and 1.11 add no rule
+  for the interoperability profile (OBS-R03 is n/a here). The workflows of
+  otfabric/.github move from v3.8.0 to v3.10.0 (`pr-changes.yml`,
+  `required-gate`, `upstream-images`, `upstream-candidate`); the actions
+  this repository uses are unchanged between them.
+
+---
+
 ## v0.4.6
 
 **Date:** 2026-12-09
