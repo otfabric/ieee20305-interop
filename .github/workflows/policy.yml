@@ -1,5 +1,8 @@
-# Organisation policy check (otfabric/engineering). Writes a Markdown
-# summary; blocks only according to .otfabric/policy.yaml mode.
+# Organisation policy check (otfabric/engineering), for a repository without
+# docs-check.yml (which runs the checker for Go repositories). Writes a
+# Markdown summary; blocks only according to .otfabric/policy.yaml mode.
+# pr.yml calls it on every pull request (a light check: list it in the
+# gate's `required`); on main it runs on every push.
 name: Policy
 on:
   push:
@@ -17,8 +20,8 @@ jobs:
     steps:
       # otfabric/engineering is private: a pull request from a fork or from
       # Dependabot has no token. The job then passes without the check, with a
-      # notice, so that "OT Fabric Required Checks" can pass; the push to main
-      # runs the check after the merge.
+      # notice, so that "OT Fabric Required Checks" can pass (a skipped job
+      # would fail it); the push to main runs the check after the merge.
       - name: Can this run reach the checker?
         id: token
         env:
@@ -53,5 +56,5 @@ jobs:
           GOWORK: "off"
           GOPRIVATE: github.com/otfabric/engineering
         run: |
-          go run github.com/otfabric/engineering/cmd/otfabric-policy@v1.9.0 check -format markdown . | tee -a "$GITHUB_STEP_SUMMARY"
-          go run github.com/otfabric/engineering/cmd/otfabric-policy@v1.9.0 check .
+          go run github.com/otfabric/engineering/cmd/otfabric-policy@v1.11.2 check -format markdown . | tee -a "$GITHUB_STEP_SUMMARY"
+          go run github.com/otfabric/engineering/cmd/otfabric-policy@v1.11.2 check .
