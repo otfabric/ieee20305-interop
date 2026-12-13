@@ -44,9 +44,18 @@ anything is built, when it has none for the tag.
 **Previous release:** v0.4.6
 
 The upstreams, base images and published images are those of v0.4.6.
+`own/go-ieee20305` builds against go-ieee20305 v0.18.1.
 
 ### Changed
 
+- `own/go-ieee20305`, the adapter of OT Fabric's own stack, builds against
+  go-ieee20305 v0.18.1 (was v0.18.0) and go-ieee20305/tlsccm v0.8.0 (was
+  v0.7.0). Its code is unchanged. go-ieee20305 v0.18.1 fixes the agent's
+  pricing under CSIP-AUS; the adapter's client does not use the agent.
+  tlsccm v0.8.0 keeps 16 of the 64 places of its CCM_8 listener's log
+  (stderr) for refused connections and failed handshakes. The
+  `ieee20305-interop-otfabric` image is not part of this release
+  (`own/go-ieee20305/README.md`).
 - otfabric/engineering policy 1.11 (was 1.9): `.otfabric/policy.yaml`,
   AGENTS.md and the policy workflow, now the template of engineering
   v1.11.2 (`otfabric-policy@v1.11.2`). Policy 1.10 and 1.11 add no rule
