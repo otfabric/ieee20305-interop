@@ -40,10 +40,11 @@ anything is built, when it has none for the tag.
 
 ## v0.4.7
 
-**Date:** unreleased
+**Date:** 2026-12-13
 **Previous release:** v0.4.6
 
-The upstreams, base images and published images are those of v0.4.6.
+The upstreams and base images are those of v0.4.6; the published images
+are built again from the same sources, under new digests.
 `own/go-ieee20305` builds against go-ieee20305 v0.18.1.
 
 ### Changed
