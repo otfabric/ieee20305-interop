@@ -38,6 +38,43 @@ anything is built, when it has none for the tag.
 
 ---
 
+## v0.4.8
+
+**Date:** 2026-12-24
+**Previous release:** v0.4.7
+
+Two upstreams and both moved base images are at their latest (issue #30).
+The container contract, the fixtures and the declared capabilities are
+unchanged. The cross-stack self-test gives the same result as v0.4.7: 108
+passed, 0 failed, 7 known upstream bugs (all EPRI, whose pin does not move).
+
+### Changed
+
+- gridappsd: the GridAPPS-D server v0.22.1 (was v0.20.0), commit
+  `d9d0aa69`; the client stays at v0.1.0. sep2server now answers a PUT on a
+  DER that is not stored with 404 (was an upsert), serves `GET /dc/{id}` and
+  each program's DERCurveList, and refuses fewer methods with 405 (its
+  CHANGELOG, 0.21.0). The adapter's patch that advertises the
+  SubscriptionListLink still applies and is still needed. The capability
+  notes link to v0.22.1, and the note on curves is corrected: curves are
+  still refused, because the admin API cannot create one, no longer because
+  a control's curve link is not served.
+- py20305: py20305 v1.3.0 (was v1.2.0), commit `79b1e39e`. It refuses a
+  server whose certificate chain is below 112-bit security (RSA under 2048
+  bits, EC under 224 bits, SHA-1 or SHA-224 signatures), also under CCM_8.
+  A test PKI that a consumer mounts must meet that floor; the one of
+  `make pki` does. The hashed lock is unchanged.
+- Base images: `debian:trixie-slim` at `sha256:faa19aad…` (was
+  `sha256:8aa5a7bf…`) and `python:3.13-slim-trixie` at `sha256:8ecf205d…`
+  (was `sha256:168d3a5d…`), in every Dockerfile that pins them and in
+  versions.yaml. The gridappsd adapter and `own/go-ieee20305` build with
+  `golang:1.26.12-trixie` (was 1.26.8), the latest Go 1.26 patch release.
+- envoy: HAProxy `3.0.11-1+deb13u6` (was `deb13u5`), the current Debian
+  security update. Debian no longer serves the old package, so the image
+  could not be built from the previous pins.
+
+---
+
 ## v0.4.7
 
 **Date:** 2026-12-13

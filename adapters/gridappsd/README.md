@@ -4,7 +4,7 @@ Wraps the GridAPPS-D IEEE 2030.5 implementations, both written in Go:
 
 | Role | Upstream | Pin |
 |------|----------|-----|
-| server | [ieee-2030_5-server-go](https://github.com/GRIDAPPSD/ieee-2030_5-server-go) (`sep2server`) | v0.20.0, `1007d8df…` |
+| server | [ieee-2030_5-server-go](https://github.com/GRIDAPPSD/ieee-2030_5-server-go) (`sep2server`) | v0.22.1, `d9d0aa69…` |
 | client | [ieee-2030_5-client-go](https://github.com/GRIDAPPSD/ieee-2030_5-client-go) | v0.1.0, `66570b94…` |
 
 Both are under the Battelle BSD licence (`LicenseRef-Battelle-BSD`); see
@@ -59,7 +59,7 @@ the named program of each device (or of `--device`), and sep2server
 notifies the subscribers of the program's lists.
 
 **Patch.** [patches/0001](patches/0001-EndDevice-advertise-the-SubscriptionListLink.patch)
-makes sep2server advertise the `SubscriptionListLink` of each EndDevice: v0.20.0
+makes sep2server advertise the `SubscriptionListLink` of each EndDevice: v0.22.1
 mounts `GET`/`POST /edev/{id}/sub` but never links to it. The Dockerfile
 applies every patch of `patches/` after the pin check.
 
@@ -79,8 +79,8 @@ upstream `NotifyReceiver` with `notify.crt` (or the device certificate).
   `opModMaxLimW` and `opModFixedW`, durations of 60 s to 24 h and starts up
   to 7 days ahead, with several programs and their default controls
   (fixtures `baseline` and `csip`). Curves, CSIP-AUS limits (`csip-aus`),
-  tariffs and messages are exit 5: sep2server serves curves only from its boot fixture
-  and does not serve `GET /dc/{id}`, and has no CSIP-AUS functions, pricing
+  tariffs and messages are exit 5: sep2server takes curves only from its boot fixture
+  (its admin API lists them and cannot create one), and has no CSIP-AUS functions, pricing
   or messaging seeding.
 - The server picks the hrefs of programs and the mRIDs of controls; a
   DefaultDERControl carries no description. It serves no DERList, so

@@ -238,7 +238,7 @@ def capabilities() -> dict[str, Any]:
         "(events/response.py post_der_response, subscription/manager.py subscribe).",
         "put-der sends the fixture's der, with its CSIP-AUS doeModesSupported and doeModesEnabled when it has "
         "them, as py20305's csipaus models (models/csipaus/csipaus_ext.py) in py20305's CSIP-AUS mode.",
-        "flow-reservation is unsupported (exit 5): py20305 v1.2.0 has no flow reservation client logic.",
+        "flow-reservation is unsupported (exit 5): py20305 v1.3.0 has no flow reservation client logic.",
         "Messages (MessagingProgram) are not read: no contract operation reads them.",
         "put-der writes the CSIP-AUS extensions in the namespace the server's DeviceCapability declares "
         "(https://csipaus.org/ns/v1.3 for Envoy; py20305 v0.16.2, DERSecurity/py20305#80). GridAPPS-D serves no "

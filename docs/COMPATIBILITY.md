@@ -17,8 +17,8 @@ below, and the cases it explains count as known issues instead of failures.
 |---------|----------|--------|-----|--------|
 | `epri` | [EPRI IEEE 2030.5 Client](https://github.com/epri-dev/IEEE-2030.5-Client) | v0.2.11 | commit `505ee47d9c3ed43ce63087198d09f77338da627d`, one patch | independent, C |
 | `envoy` | [ANU Envoy](https://github.com/bsgip/envoy) | v2.6.0 | commit `d0197b3cd289151a9a88f0b807cc699e869c212d`, dependencies from its `uv.lock` | independent, Python |
-| `py20305` | [DER Security py20305](https://github.com/DERSecurity/py20305) | v1.2.0 | commit `9ccc8f5049ecf534ccb356b83c91146bd5d96765`, hashed lock of this repository | independent, Python |
-| `gridappsd` | [GridAPPS-D server](https://github.com/GRIDAPPSD/ieee-2030_5-server-go) | v0.20.0 | commit `1007d8df264d4d62e310ee4f7af0003298f79843`, one patch | independent, Go |
+| `py20305` | [DER Security py20305](https://github.com/DERSecurity/py20305) | v1.3.0 | commit `79b1e39eb1c5668d58ac4b1814feee2fa269e375`, hashed lock of this repository | independent, Python |
+| `gridappsd` | [GridAPPS-D server](https://github.com/GRIDAPPSD/ieee-2030_5-server-go) | v0.22.1 | commit `d9d0aa6931131e9ce400f28bf0016b7ac8fee35f`, one patch | independent, Go |
 | | [GridAPPS-D client](https://github.com/GRIDAPPSD/ieee-2030_5-client-go) | v0.1.0 | commit `66570b94ea104b46eb12b48ef2451b3454050176` | |
 
 The pins live in the Dockerfiles and are mirrored in

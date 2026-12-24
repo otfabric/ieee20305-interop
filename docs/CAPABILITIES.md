@@ -36,8 +36,8 @@ reports the rest as `SKIP_UNSUPPORTED`.
   "upstream": {
     "name": "GridAPPS-D IEEE 2030.5 server and client",
     "repository": "https://github.com/GRIDAPPSD/ieee-2030_5-server-go",
-    "version": "v0.20.0",
-    "revision": "1007d8df264d4d62e310ee4f7af0003298f79843",
+    "version": "v0.22.1",
+    "revision": "d9d0aa6931131e9ce400f28bf0016b7ac8fee35f",
     "license": "LicenseRef-Battelle-BSD",
     "language": "Go",
     "independentEngine": true,
@@ -139,8 +139,8 @@ What is not declared, and why (each adapter's `notes` give the evidence):
   only, and sep2server delivers with Go's standard TLS and no client
   certificate. Envoy accepts subscriptions from aggregator certificates only.
   EPRI's client has them commented out.
-- **Curves**: sep2server takes curves from its boot fixture only and does not
-  serve `/dc/{id}`; Envoy serves none. No baked fixture has curves.
+- **Curves**: sep2server takes curves from its boot fixture only: its admin
+  API lists curves and cannot create one; Envoy serves none. No baked fixture has curves.
 - **Pricing** is seeded and served by Envoy, and read by py20305 (the
   GridAPPS-D client has no pricing types). **Messaging** cannot be
   seeded into any server adapter.
