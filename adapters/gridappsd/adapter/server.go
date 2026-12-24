@@ -255,8 +255,8 @@ func checkServerFixture(f *Fixture) error {
 }
 
 // curvesUnsupported says why the server refuses curves.
-const curvesUnsupported = "sep2server stores curves only from its boot fixture and serves them only as the list GET /dc " +
-	"(pkg/sep2srv/assembly/assembly.go:1049); a control's curve link /dc/{id} is not served, and an admin-created program has no DERCurveListLink"
+const curvesUnsupported = "sep2server stores curves only from its boot fixture; " +
+	"its admin API lists curves (GET /api/der/curves) and cannot create one (internal/adminplane/admin_router.go:320)"
 
 // checkBase refuses DERControlBase elements the admin API does not issue.
 func checkBase(base map[string]json.RawMessage) error {

@@ -22,7 +22,7 @@ OT Fabric's own stack (`own/go-ieee20305/README.md`), not part of a release.
 | go-ieee20305 | latest release when built | MIT | https://github.com/otfabric/go-ieee20305 |
 | go-ieee20305/tlsccm, with its copy of Go's `crypto/tls` and Pion's AES-CCM | the version go-ieee20305 needs | MIT, BSD-3-Clause, LicenseRef-Battelle-BSD, MIT (Pion) | https://github.com/otfabric/go-ieee20305/tree/main/tlsccm |
 | golang.org/x/crypto, golang.org/x/sys | as go.mod resolves them | BSD-3-Clause | https://go.googlesource.com |
-| Go standard library | 1.26.8 | BSD-3-Clause | https://go.dev |
+| Go standard library | 1.26.12 | BSD-3-Clause | https://go.dev |
 | Adapter | this repository, `own/go-ieee20305/` | MIT | https://github.com/otfabric/ieee20305-interop |
 | Base system | Debian trixie-slim | various; see `/usr/share/doc/*/copyright` in the image | https://www.debian.org |
 

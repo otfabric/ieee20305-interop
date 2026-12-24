@@ -10,16 +10,16 @@
 # Where the base images come from. They are pinned by digest, so a mirror of
 # Docker Hub serves exactly the same images.
 ARG BASE_REGISTRY=docker.io/library
-# golang:1.26.8-trixie and debian:trixie-slim, multi-arch indexes
+# golang:1.26.12-trixie and debian:trixie-slim, multi-arch indexes
 # (linux/amd64 and linux/arm64).
-ARG GOLANG_DIGEST=sha256:aae9c439b447d24c93ee483408992857cf39a3fb6ab7fe53affc65d834891fa8
-ARG DEBIAN_DIGEST=sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+ARG GOLANG_DIGEST=sha256:b2c8c53becd3d01a624909c470eb30447fd04bbdd6785b24dfc6ec9842f73045
+ARG DEBIAN_DIGEST=sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 
-FROM ${BASE_REGISTRY}/golang:1.26.8-trixie@${GOLANG_DIGEST} AS build
+FROM ${BASE_REGISTRY}/golang:1.26.12-trixie@${GOLANG_DIGEST} AS build
 
 # The server release and its commit, and the client release and its commit.
-ARG UPSTREAM_VERSION=v0.20.0
-ARG UPSTREAM_SHA=1007d8df264d4d62e310ee4f7af0003298f79843
+ARG UPSTREAM_VERSION=v0.22.1
+ARG UPSTREAM_SHA=d9d0aa6931131e9ce400f28bf0016b7ac8fee35f
 ARG CLIENT_VERSION=v0.1.0
 ARG CLIENT_SHA=66570b94ea104b46eb12b48ef2451b3454050176
 ARG ADAPTER_VERSION=dev

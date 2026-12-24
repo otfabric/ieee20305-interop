@@ -1,8 +1,8 @@
 # py20305 adapter
 
 Wraps [py20305](https://github.com/DERSecurity/py20305) (DER Security,
-Project Satori), an async Python IEEE 2030.5 / CSIP client, pinned to v1.2.0
-(`9ccc8f50…`) under Apache-2.0. See
+Project Satori), an async Python IEEE 2030.5 / CSIP client, pinned to v1.3.0
+(`79b1e39e…`) under Apache-2.0. See
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The pins are in the
 [Dockerfile](Dockerfile) and [versions.yaml](../../versions.yaml).
 

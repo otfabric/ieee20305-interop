@@ -16,12 +16,12 @@
 # for local work.
 
 ARG BASE_REGISTRY=docker.io/library
-# golang:1.26.8-trixie and debian:trixie-slim, multi-arch indexes
+# golang:1.26.12-trixie and debian:trixie-slim, multi-arch indexes
 # (linux/amd64 and linux/arm64): the digests of versions.yaml.
-ARG GOLANG_DIGEST=sha256:aae9c439b447d24c93ee483408992857cf39a3fb6ab7fe53affc65d834891fa8
-ARG DEBIAN_DIGEST=sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+ARG GOLANG_DIGEST=sha256:b2c8c53becd3d01a624909c470eb30447fd04bbdd6785b24dfc6ec9842f73045
+ARG DEBIAN_DIGEST=sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 
-FROM ${BASE_REGISTRY}/golang:1.26.8-trixie@${GOLANG_DIGEST} AS build
+FROM ${BASE_REGISTRY}/golang:1.26.12-trixie@${GOLANG_DIGEST} AS build
 
 ARG UPSTREAM_VERSION
 ARG UPSTREAM_SHA

@@ -12,7 +12,7 @@ var (
 )
 
 const (
-	serverTree = "https://github.com/GRIDAPPSD/ieee-2030_5-server-go/blob/1007d8df264d4d62e310ee4f7af0003298f79843/"
+	serverTree = "https://github.com/GRIDAPPSD/ieee-2030_5-server-go/blob/d9d0aa6931131e9ce400f28bf0016b7ac8fee35f/"
 	clientTree = "https://github.com/GRIDAPPSD/ieee-2030_5-client-go/blob/66570b94ea104b46eb12b48ef2451b3454050176/"
 	coreTree   = "https://github.com/GRIDAPPSD/ieee-2030_5-core-go/blob/v0.27.0/"
 )
@@ -20,11 +20,11 @@ const (
 var capabilityNotes = []string{
 	"TLS: TLS 1.2 with TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8 only, in both roles, through the GridAPPS-D fork of crypto/tls; a peer that does not offer CCM_8 cannot connect.",
 	"Server: devices are provisioned by LFDI from the certificates of --tls-dir/devices; each gets one FunctionSetAssignments, under which the admin API creates the fixture's programs (description, primacy, mRID), default controls and controls. The server picks the hrefs and the controls' mRIDs.",
-	"Server: patched (adapters/gridappsd/patches/0001): v0.20.0 mounts GET and POST /edev/{id}/sub but never sets EndDevice.SubscriptionListLink, so no client could find where to subscribe (" + serverTree + "pkg/sep2srv/assembly/assembly.go#L1022, " + serverTree + "pkg/store/memory/logeventbinding.go#L81).",
-	"Server: a fixture with curves is refused (exit 5): sep2server stores curves only from its boot fixture and mounts only GET /dc, so a control's curve link /dc/{id} is not served (" + serverTree + "pkg/sep2srv/assembly/assembly.go#L1146, " + serverTree + "internal/dercontrol/dercurve/dercurve.go#L21), and an admin-created program has no DERCurveListLink.",
+	"Server: patched (adapters/gridappsd/patches/0001): v0.22.1 mounts GET and POST /edev/{id}/sub but never sets EndDevice.SubscriptionListLink, so no client could find where to subscribe (" + serverTree + "pkg/sep2srv/assembly/assembly.go#L1051, " + serverTree + "pkg/store/memory/logeventbinding.go#L81).",
+	"Server: a fixture with curves is refused (exit 5): sep2server stores curves only from its boot fixture; its admin API lists curves and cannot create one (" + serverTree + "internal/adminplane/admin_router.go#L320), so the adapter cannot seed them.",
 	"Server: the fixture csip-aus is refused (exit 5): the admin control catalog has no CSIP-AUS limits (" + serverTree + "internal/dercontrol/catalog.go#L22). Tariffs and messages are refused too: there is no pricing function set and no admin route to seed MessagingPrograms.",
 	"Server: a program without a defaultControl is created with one and then cleared (the admin API requires it at creation, " + serverTree + "internal/handler/admin_derprogram.go#L191). A DefaultDERControl is served without the fixture's description: the admin API takes none.",
-	"Server: put-der is not served: sep2server advertises a DERListLink on every EndDevice, but the DERList of a device the adapter provisions through the admin API is empty, since a DER is seeded only for an EndDevice created through the decorated store (" + serverTree + "pkg/store/memory/derbinding.go#L44), and the routes serve only an existing DER (" + serverTree + "pkg/sep2srv/assembly/assembly.go#L1197).",
+	"Server: put-der is not served: sep2server advertises a DERListLink on every EndDevice, but the DERList of a device the adapter provisions through the admin API is empty, since a DER is seeded only for an EndDevice created through the decorated store (" + serverTree + "pkg/store/memory/derbinding.go#L44), and the routes serve only an existing DER (" + serverTree + "pkg/sep2srv/assembly/assembly.go#L1239).",
 	"Server: device-registered and subscription-created come from sep2server's traffic capture (SEP2_TRAFFIC_CAPTURE, admin GET /api/traffic/stream): sep2server logs neither. An unprovisioned device's POST /edev is answered 201 (an EndDevice without Registration).",
 	"Server: call issue-control issues the control through the admin API (POST /api/der/controls): functions opModConnect, opModEnergize, opModMaxLimW and opModFixedW, duration 60 s to 24 h, start at most 7 days ahead. sep2server notifies the subscribers of the program's DERProgramList and DERControlList.",
 	"Server: notifications are delivered with Go's standard HTTP client, without a client certificate and without CCM_8 (" + serverTree + "pkg/sep2srv/handlers/subscription/destination.go#L290); the adapter makes the test CA (--tls-dir/ca.crt) its trusted root (SSL_CERT_FILE).",

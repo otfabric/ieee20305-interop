@@ -11,13 +11,13 @@
 # Docker Hub serves exactly the same image.
 ARG BASE_REGISTRY=docker.io/library
 # python:3.13-slim-trixie, multi-arch index (linux/amd64 and linux/arm64).
-ARG PYTHON_DIGEST=sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+ARG PYTHON_DIGEST=sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
 
 FROM ${BASE_REGISTRY}/python:3.13-slim-trixie@${PYTHON_DIGEST} AS build
 
 # The upstream release and its commit.
-ARG UPSTREAM_VERSION=v1.2.0
-ARG UPSTREAM_SHA=9ccc8f5049ecf534ccb356b83c91146bd5d96765
+ARG UPSTREAM_VERSION=v1.3.0
+ARG UPSTREAM_SHA=79b1e39eb1c5668d58ac4b1814feee2fa269e375
 
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_ROOT_USER_ACTION=ignore
 RUN apt-get update \
@@ -53,8 +53,8 @@ RUN set -eu; \
 FROM ${BASE_REGISTRY}/python:3.13-slim-trixie@${PYTHON_DIGEST} AS runtime
 
 ARG ADAPTER_VERSION=dev
-ARG UPSTREAM_VERSION=v1.2.0
-ARG UPSTREAM_SHA=9ccc8f5049ecf534ccb356b83c91146bd5d96765
+ARG UPSTREAM_VERSION=v1.3.0
+ARG UPSTREAM_SHA=79b1e39eb1c5668d58ac4b1814feee2fa269e375
 
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin interop \
     && mkdir -p /run/ieee20305-interop \
